@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>Password Strength Indicator <br> in HTML CSS & JavaScript</header>
+        <form action="#">
+            <div class="field">
+                <input onkeyup="trigger()" type="password" placeholder="Type Password">
+                <span class="showBtn">SHOW</span>
+            </div>
+            <div class="indicator">
+                <span class="weak"></span>
+                <span class="medium"></span>
+                <span class="strong"></span>
+            </div>
+            <div class="text">Your password is too weak</div>
+        </form>
+    </div>
+    <script>
+        const indicator=document.querySelector(".indicator");
+        const input=document.querySelector("input");
+        const weak=document.querySelector(".weak");
+        const medium=document.querySelector(".medium");
+        const strong=document.querySelector(".strong");
+        const text=document.querySelector(".text");
+        const showBtn=document.querySelector(".showBtn");
+        let regexweak=/[a-z]/;
+        let regexmedium=/\d+/;
+        let regexstrong=/.[1,@,#,$,%,^,&,*,(,),_,-,=,+]/;
+        function trigger(){
+            if(input.value!=""){
+                indicator.style.display="block";
+                indicator.style.display="flex";
+                if(input.value.length<=3 && (input.value.match(regexweak)||input.value.match(regexmedium)||input.value.match(regexstrong)))no=1;
+                if(input.value.length>=6 && ((input.value.match(regexweak) && input.value.match(regexmedium)) || (input.value.match(regexmedium) && input.value.match(regexstrong)) || (input.value.match(regexweak) && input.value.match(regexstrong))))no=2;
+                if(input.value.length>=6 && input.value.match(regexweak) && input.value.match(regexmedium)&& input.value.match(regexstrong))no=3;
+                if(no==1){
+                    weak.classList.add("active");
+                    text.style.display="block";
+                    text.textContent="Your password is too weak";
+                    text.classList.add("weak");
+
+                }
+                if(no==2){
+                    medium.classList.add("active");
+                    text.textContent="Your password is medium";
+                    text.classList.add("medium");
+                }
+                else{
+                    medium.classList.remove("active");
+                    text.classList.remove("medium");
+                }
+                if(no==3){
+                    medium.classList.add("active");
+                    strong.classList.add("active");
+                    text.textContent="Your password is Strong";
+                    text.classList.add("strong");
+                }
+                else{
+                    strong.classList.remove("active");
+                    text.classList.remove("strong");
+                }
+                showBtn.style.display="block";
+                showBtn.onclick=function(){
+                    if(input.type=="password"){
+                        input.type="text";
+                        showBtn.textContent="SHOW";
+                    }
+                    else{
+                        input.type="password";
+                        showBtn.textContent="HIDE";
+                    }
+                }
+            }else{
+                    indicator.style.display="none";
+                    text.style.display="none";
+                    showBtn.style.display="none";
+                }
+
+            } 
+        
+
+    </script>
+</body>
+</html>
